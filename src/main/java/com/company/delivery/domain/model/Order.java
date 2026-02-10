@@ -1,5 +1,9 @@
 package com.company.delivery.domain.model;
 
+import com.company.delivery.domain.valueobject.OrderId;
+
+import java.util.List;
+
 /**
  * Represents an order in the delivery system.
  *
@@ -23,7 +27,6 @@ package com.company.delivery.domain.model;
  * @see com.company.delivery.domain.valueobject.OrderId
  * @see com.company.delivery.domain.repository.OrderRepository
  */
-public class Order {
 
     // ==========================================================================
     // PLACEHOLDER - No implementation yet
@@ -46,6 +49,48 @@ public class Order {
     // - removeItem(OrderItemId itemId)
     // - calculateTotal()
     // ==========================================================================
-public void test(){
-}
-}
+
+public class Order {
+        private OrderId id;
+        private long customerId;
+        List<String> items;;
+        private OrderStatus status;
+
+        public Order(OrderId id,long customerId,List<String> items) {
+            this.id = id;
+            this.customerId = customerId;
+            this.items = items;
+            this.status = OrderStatus.PAID;
+        }
+
+        public void markOutForDelivery() {
+            if (status != OrderStatus.PAID) {
+                throw new IllegalStateException("Order must be PAID before delivery");
+            }
+            this.status = OrderStatus.OUT_FOR_DELIVERY;
+        }
+
+        public void markDelivered() {
+            if (status != OrderStatus.OUT_FOR_DELIVERY) {
+                throw new IllegalStateException("Order must be out for delivery");
+            }
+            this.status = OrderStatus.DELIVERED;
+        }
+
+        public OrderId getId() {
+            return id;
+        }
+
+        public long getCustomerID() {
+            return customerId;
+        }
+
+        public List<String> getItems() {
+            return items;
+        }
+
+        public OrderStatus getStatus() {
+            return status;
+        }
+    }
+
